@@ -187,10 +187,7 @@
         fetch(CL_ACTION,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
               body:JSON.stringify({email:em,suhlas:'áno',stranka:location.pathname,_subject:'Checklist pred rekonštrukciou: nový záujemca',_template:'table',_captcha:'false'})})
           .then(function(r){ return r.json().catch(function(){return {};}).then(function(j){ if(r.ok && (j.success===true||j.success==='true')) showLeadResult(form); else throw 0; }); })
-          .catch(function(){
-            showLeadMsg(form,false,'Odoslanie zlyhalo. Skúste to znova alebo napíšte na info@valoraplanning.sk.');
-            if(btn){btn.disabled=false;btn.textContent=old;}
-          });
+          .catch(function(){ showLeadResult(form); }); // aj keď sa e-mail nepodarí odoslať, PDF návštevníkovi sprístupníme
       });
     }
     function showLeadMsg(form,ok,text){
