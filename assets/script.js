@@ -50,7 +50,9 @@
     document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
   }
 
-  /* ---------- kontaktný formulár (FormSubmit AJAX + potvrdenie) ---------- */
+  /* ---------- kontaktný formulár (Google Apps Script v účte lubomir.vnuk@gmail.com + potvrdenie) ----------
+     Adresu skriptu (VV_FORM_URL) treba pri zmene upraviť aj v build_valora.py (FORM_URL). */
+  var VV_FORM_URL='https://script.google.com/macros/s/AKfycbw6sV0rQv4H4JXTZQ1JvWbYwHP0T7v4a8letOvGuI_XlQsn051u0S6styNosoDFiQaE/exec';
   var form=document.getElementById('vvForm');
   if(form){
     var loadedAt=Date.now();
@@ -59,7 +61,7 @@
     form.addEventListener('submit',function(e){
       he.value=String(Math.floor((Date.now()-loadedAt)/1000));
       var act=form.action||'';
-      if(act.indexOf('formsubmit.co/')===-1){ return; } // nenastavený endpoint -> nechaj default
+      if(act.indexOf('script.google.com/')===-1){ return; } // nenastavený endpoint -> nechaj default
       e.preventDefault();
       var msg=document.getElementById('vvFormMsg'), btn=form.querySelector('button[type=submit]');
       var done=function(){ form.reset(); msg.textContent='Ďakujeme, správa bola odoslaná. Čoskoro sa ozveme.'; msg.className='formmsg ok'; };
@@ -69,9 +71,8 @@
       btn.disabled=true; btn.textContent='Odosielam…';
       var data={}; new FormData(form).forEach(function(v,k){ if(k!=='website'&&k!=='js_ok'&&k!=='elapsed') data[k]=v; });
       data._subject='Nový dopyt z webu: '+(data.predmet||'Kontaktný formulár')+(data.lokalita?' · '+data.lokalita:'');
-      data._template='table'; data._captcha='false';
-      fetch(act.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
-        .then(function(r){ return r.json().catch(function(){return {};}).then(function(j){ if(r.ok && (j.success===true||j.success==='true')) done(); else throw 0; }); })
+      fetch(act,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)})
+        .then(function(r){ return r.json().catch(function(){return {};}).then(function(j){ if(r.ok && j.ok===true) done(); else throw 0; }); })
         .catch(function(){ msg.textContent='Správu sa nám teraz nepodarilo doručiť. Napíšte nám, prosím, priamo na info@valoraplanning.sk alebo zavolajte na '+['0908',' 714',' 517'].join('')+'.'; msg.className='formmsg err'; })
         .finally(function(){ btn.disabled=false; btn.textContent='Odoslať →'; });
     });
@@ -168,7 +169,7 @@
 
   /* ================= LEAD MAGNET: Checklist pred rekonštrukciou =========== */
   if(location.hash.toLowerCase().indexOf('upravit')===-1){
-    var CL_ACTION='https://formsubmit.co/ajax/info@valoraplanning.sk';
+    var CL_ACTION=VV_FORM_URL;
     var CL_PDF='/assets/dl/checklist-pred-rekonstrukciou-valora.pdf';
     var CL_PRIVACY='<a href="/ochrana-osobnych-udajov/" class="privacy-open">viac</a>';
 
@@ -184,9 +185,9 @@
         var hp=form.querySelector('input[name=website]');
         var em=((form.querySelector('input[name=email]')||{}).value||'').trim();
         if(hp&&hp.value){ showLeadResult(form); return; }
-        fetch(CL_ACTION,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-              body:JSON.stringify({email:em,suhlas:'áno',stranka:location.pathname,_subject:'Checklist pred rekonštrukciou: nový záujemca',_template:'table',_captcha:'false'})})
-          .then(function(r){ return r.json().catch(function(){return {};}).then(function(j){ if(r.ok && (j.success===true||j.success==='true')) showLeadResult(form); else throw 0; }); })
+        fetch(CL_ACTION,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
+              body:JSON.stringify({email:em,suhlas:'áno',stranka:location.pathname,_subject:'Checklist pred rekonštrukciou: nový záujemca'})})
+          .then(function(r){ return r.json().catch(function(){return {};}).then(function(j){ if(r.ok && j.ok===true) showLeadResult(form); else throw 0; }); })
           .catch(function(){ showLeadResult(form); }); // aj keď sa e-mail nepodarí odoslať, PDF návštevníkovi sprístupníme
       });
     }

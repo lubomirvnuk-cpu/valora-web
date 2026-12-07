@@ -12,19 +12,19 @@
 <meta property="og:title" content="Nabíjacie stanice pre firmy na kľúč | projekt, povolenie, montáž | Valora Planning">
 <meta property="og:description" content="Nabíjacie stanice pre firmy na kľúč: projekt, povolenie, výstavba aj zapojenie. Firemné parkoviská, areály a vozové parky, väčšie zákazky na celom Slovensku. Wallbox k rodinnému domu po dohode.">
 <meta property="og:url" content="https://valoraplanning.sk/sluzby/nabijacie-stanice-na-kluc/">
-<meta property="og:image" content="https://valoraplanning.sk/assets/og.png?v=37">
+<meta property="og:image" content="https://valoraplanning.sk/assets/og.png?v=38">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Nabíjacie stanice pre firmy na kľúč | projekt, povolenie, montáž | Valora Planning">
 <meta name="twitter:description" content="Nabíjacie stanice pre firmy na kľúč: projekt, povolenie, výstavba aj zapojenie. Firemné parkoviská, areály a vozové parky, väčšie zákazky na celom Slovensku. Wallbox k rodinnému domu po dohode.">
-<meta name="twitter:image" content="https://valoraplanning.sk/assets/og.png?v=37">
+<meta name="twitter:image" content="https://valoraplanning.sk/assets/og.png?v=38">
 <meta name="theme-color" content="#1B1820">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=37">
-<link rel="icon" href="/favicon.ico?v=37" sizes="any">
-<link rel="icon" href="/assets/favicon.png?v=37" type="image/png" sizes="256x256">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=37">
+<link rel="stylesheet" href="/assets/style.css?v=38">
+<link rel="icon" href="/favicon.ico?v=38" sizes="any">
+<link rel="icon" href="/assets/favicon.png?v=38" type="image/png" sizes="256x256">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=38">
 <!-- Meta Pixel — GDPR: načíta sa AŽ po súhlase s marketingovými cookies (cookie lišta / localStorage) -->
 <script>
 (function(){
@@ -99,14 +99,10 @@
       </ul>
       <p class="ev-mail">Fotky a výkresy môžete priložiť priamo k dopytu.</p>
     </div>
-    <form class="cform" id="evForm" method="post" action="https://formsubmit.co/info@valoraplanning.sk" enctype="multipart/form-data">
+    <form class="cform" id="evForm" method="post" action="https://script.google.com/macros/s/AKfycbw6sV0rQv4H4JXTZQ1JvWbYwHP0T7v4a8letOvGuI_XlQsn051u0S6styNosoDFiQaE/exec">
       <h3>Nezáväzný dopyt</h3>
       <p class="formmsg" id="evMsg" role="status" aria-live="polite"></p>
       <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_subject" value="Nový dopyt z webu: nabíjacie stanice">
-      <input type="hidden" name="_next" value="https://valoraplanning.sk/sluzby/nabijacie-stanice-na-kluc/?odoslane=1#dopyt">
       <label>Čo riešite
         <select name="predmet" id="evTyp"><option>Nabíjacie stanice pre firmu</option><option>Wallbox k rodinnému domu</option></select></label>
       <label>Meno a priezvisko *<input name="meno" required></label>
@@ -140,8 +136,7 @@
 (function(){
   var f=document.getElementById('evForm'); if(!f) return;
   var msg=document.getElementById('evMsg'), t0=Date.now(), MAX=10*1024*1024;
-  function say(t,c){ msg.textContent=t; msg.className='formmsg '+c; }
-  if(/[?&]odoslane=1/.test(location.search)) say('Ďakujeme, dopyt sme dostali. Čoskoro sa ozveme.','ok');
+  function say(t,c){ msg.textContent=t; msg.className='formmsg '+c; msg.scrollIntoView({block:'nearest'}); }
   Array.prototype.forEach.call(document.querySelectorAll('[data-ev-typ]'),function(a){
     a.addEventListener('click',function(){ var s=document.getElementById('evTyp'); if(s) s.value=a.getAttribute('data-ev-typ'); });
   });
@@ -160,16 +155,35 @@
     };
     img.src=u;
   }
+  function read(file){
+    return new Promise(function(ok,ko){
+      var r=new FileReader();
+      r.onload=function(){ ok({name:file.name,type:file.type||'application/octet-stream',data:String(r.result).split(',')[1]||''}); };
+      r.onerror=ko; r.readAsDataURL(file);
+    });
+  }
   var files=f.querySelectorAll('input[type=file]');
   Array.prototype.forEach.call(files,function(i){ i.addEventListener('change',function(){ shrink(i); }); });
   f.addEventListener('submit',function(e){
+    e.preventDefault();
     var hp=f.querySelector('input[name=_honey]');
-    if((hp&&hp.value)||Date.now()-t0<3000){ e.preventDefault(); say('Ďakujeme, dopyt sme dostali. Čoskoro sa ozveme.','ok'); return; }
-    var sum=0; Array.prototype.forEach.call(files,function(i){ if(i.files&&i.files[0]) sum+=i.files[0].size; });
-    if(sum>MAX){ e.preventDefault(); say('Prílohy majú spolu viac ako 10 MB. Vyberte, prosím, menšie súbory.','err'); return; }
-    var s=f.querySelector('input[name=_subject]'), typ=document.getElementById('evTyp'), lok=f.querySelector('input[name=lokalita]');
-    if(s) s.value='Nový dopyt z webu: '+(typ?typ.value:'Nabíjacie stanice')+(lok&&lok.value?' · '+lok.value:'');
-    var b=f.querySelector('button[type=submit]'); if(b){ b.disabled=true; b.textContent='Odosielam…'; }
+    if((hp&&hp.value)||Date.now()-t0<3000){ f.reset(); say('Ďakujeme, dopyt sme dostali. Ozveme sa čo najskôr.','ok'); return; }
+    var sel=[], sum=0;
+    Array.prototype.forEach.call(files,function(i){ if(i.files&&i.files[0]){ sel.push(i.files[0]); sum+=i.files[0].size; } });
+    if(sum>MAX){ say('Prílohy majú spolu viac ako 10 MB. Vyberte, prosím, menšie súbory.','err'); return; }
+    var data={};
+    new FormData(f).forEach(function(v,k){ if(typeof v==='string' && k.charAt(0)!=='_') data[k]=v; });
+    data._subject='Nový dopyt z webu: '+(data.predmet||'Nabíjacie stanice')+(data.lokalita?' · '+data.lokalita:'');
+    var b=f.querySelector('button[type=submit]'); b.disabled=true; b.textContent='Odosielam…';
+    Promise.all(sel.map(read)).then(function(fl){
+      data._files=fl;
+      return fetch(f.action,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
+    }).then(function(r){ return r.json(); }).then(function(j){
+      if(!j||j.ok!==true) throw 0;
+      f.reset(); say('Ďakujeme, dopyt sme dostali. Ozveme sa čo najskôr.','ok');
+    }).catch(function(){
+      say('Dopyt sa nám teraz nepodarilo doručiť. Napíšte nám, prosím, priamo na info@valoraplanning.sk alebo zavolajte na '+['0908',' 714',' 517'].join('')+'.','err');
+    }).then(function(){ b.disabled=false; b.textContent='Odoslať →'; });
   });
 })();
 </script>
@@ -227,5 +241,5 @@
   document.getElementById("vvCookieReject").addEventListener("click",function(){decide("denied");});
 })();
 </script>
-<script src="/assets/script.js?v=37" defer></script>
+<script src="/assets/script.js?v=38" defer></script>
 </body></html>
