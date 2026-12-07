@@ -915,3 +915,80 @@ section.block+.refs-wrap{margin-top:8px}
 .plan-price-txt b{font-size:14px;font-weight:600;letter-spacing:0;line-height:1.3;white-space:normal;max-width:7.2em}
 @media(max-width:1219px){.plans{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.plans{grid-template-columns:1fr;gap:14px}.plan-img img{height:170px}}
+
+/* ===== Nabíjacie stanice na kľúč (7. 12. 2026) ===== */
+.ev-dark,.ev-band{background:var(--ink);color:var(--paper);padding:72px 28px}
+.ev-hero{padding-top:56px;padding-bottom:72px}
+.ev-dark h1,.ev-dark h2,.ev-band h2{color:var(--paper)}
+.ev-dark h1 em,.ev-band h2 em{font-style:normal;color:var(--accent)}
+.ev-hero h1{max-width:15ch;font-weight:500;letter-spacing:-.035em}
+.ev-dark .lead{color:#F4F1EAD9;font-weight:300}
+.ev-dark .crumbs{color:#F4F1EA99}
+.ev-dark .svc-price{color:var(--accent-2);font-weight:500}
+.ev-dark .btn,.ev-band .btn{background:var(--accent);border-color:var(--accent);color:var(--ink);font-weight:600}
+.ev-dark .btn:hover,.ev-band .btn:hover{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.ev-dark .btn.ghost{background:transparent;color:var(--paper);border-color:#F4F1EA55;font-weight:500}
+.ev-dark .btn.ghost:hover{background:var(--paper);color:var(--ink)}
+.ev-steps{list-style:none;counter-reset:ev;display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:26px;border-top:2px solid var(--ink)}
+.ev-steps>li{counter-increment:ev;display:flex;flex-direction:column;gap:10px;padding:22px 24px;border-left:1px solid var(--line)}
+.ev-steps>li:first-child{border-left:0;padding-left:0}
+.ev-steps>li::before{content:"0" counter(ev);font-size:22px;font-weight:500;color:var(--gold);line-height:1}
+.ev-steps b{font-size:19px;font-weight:600;letter-spacing:-.01em}
+.ev-steps ul{padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:14.5px;color:var(--mute)}
+.ev-tile{padding-right:22px}
+.ev-tile:hover{transform:none;box-shadow:none;border-color:var(--line)}
+.ev-why{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px 32px;margin:14px 0 12px}
+.ev-why h3{margin-bottom:6px}
+.ev-why p{color:var(--mute);font-size:15.5px}
+.ev-ask{display:grid;grid-template-columns:1fr 1.25fr;gap:44px;align-items:start}
+.ev-ask>div>p{color:#F4F1EAD9;max-width:52ch}
+.ev-ask .ticks{grid-template-columns:1fr;margin:18px 0}
+.ev-ask .ticks li{color:#F4F1EAD9}
+.ev-ask .ticks li::before{background:var(--accent)}
+.ev-wb .wide+.wide{margin-top:12px}
+.ev-mail a{color:var(--accent-2);text-decoration:underline}
+.ev-ask .cform{color:var(--ink)}
+.ev-ask .cform h3{font-size:21px}
+.ev-band-hd{display:flex;flex-wrap:wrap;gap:22px 32px;align-items:flex-end;justify-content:space-between}
+.ev-band-hd>div{flex:1 1 520px}
+.ev-band p{color:#F4F1EAD9;font-weight:300;max-width:60ch;font-size:17px}
+.ev-band-steps{list-style:none;counter-reset:evb;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:34px;background:#F4F1EA26;border:1px solid #F4F1EA26;border-radius:var(--r);overflow:hidden}
+.ev-band-steps li{counter-increment:evb;background:var(--ink);padding:22px;display:flex;flex-direction:column;gap:6px}
+.ev-band-steps li::before{content:"0" counter(evb);color:var(--accent);font-size:22px;font-weight:500;line-height:1.2}
+.ev-band-steps b{font-size:18px;font-weight:600}
+.ev-band-steps span{font-size:14.5px;color:#F4F1EABF}
+.ev-band-home{display:inline-block;margin-top:22px;color:#F4F1EABF;font-size:15px}
+.ev-band-home:hover{color:var(--accent)}
+@media(max-width:1000px){.ev-steps,.ev-band-steps{grid-template-columns:repeat(2,1fr)}.ev-steps>li:nth-child(3){border-left:0;padding-left:0}}
+@media(max-width:860px){.ev-ask{grid-template-columns:1fr;gap:28px}.ev-dark,.ev-band{padding:56px 22px}}
+@media(max-width:600px){.ev-steps,.ev-band-steps{grid-template-columns:1fr}.ev-steps>li{border-left:0;border-bottom:1px solid var(--line);padding:20px 0}.ev-ask .frow{flex-direction:column}}
+.ev-files{border:1px dashed var(--line-2);border-radius:var(--r);padding:12px 16px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.ev-files legend{font-size:14px;color:var(--mute);font-weight:500;padding:0 6px}
+.ev-files legend span{font-weight:400}
+.ev-files input[type=file]{padding:8px;font-size:13.5px;min-width:0;max-width:100%}
+#evMsg:empty{display:none}
+.relgrid .relcard img{height:150px}
+/* jemný priesvitný podklad hlavičky nabíjacích staníc (Lubova fotka, zámerne nenápadne) */
+.ev-hero{position:relative;overflow:hidden}
+.ev-hero::before{content:"";position:absolute;top:0;right:0;bottom:0;left:40%;background:url("img/ev-nabijanie.jpg?v=36") 30% center/cover no-repeat;
+  opacity:.3;filter:grayscale(.45) brightness(.9);pointer-events:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 60%);mask-image:linear-gradient(90deg,transparent 0,#000 60%)}
+.ev-hero>.ev-in{position:relative;z-index:1}
+@media(max-width:860px){.ev-hero::before{left:0;opacity:.16;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 75%);mask-image:linear-gradient(180deg,transparent 0,#000 75%)}}
+.ev-ask>*{min-width:0}
+.ev-ask .cform input,.ev-ask .cform select,.ev-ask .cform textarea{min-width:0;max-width:100%}
+@media(max-width:860px){.ev-ask{grid-template-columns:minmax(0,1fr)}}
+/* kontakt na mobile: formulár nesmie byť širší ako obrazovka (dlhé položky v „Predmet záujmu“) */
+.contact>*{min-width:0}
+.cform input,.cform select,.cform textarea{min-width:0;max-width:100%}
+.frow>label{min-width:0}
+@media(max-width:600px){.frow{flex-direction:column}}
+/* kontakt na mobile: bloky na celú šírku (margin:auto zo „section>*“ ich inak zúžil/rozšíril podľa obsahu
+   a dlhá položka v „Predmet záujmu“ roztiahla formulár za okraj obrazovky) */
+@media(max-width:860px){.contact>*{margin-left:0;margin-right:0;width:100%}.cform select{width:100%}}
+/* úzke mobily (320 px): mriežky dlaždíc nesmú byť širšie ako obrazovka */
+.ggrid{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
+.svc-grid{grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr))}
+.svc-grid-3{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
+.sgrid{grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr))}
+.contact>*{margin-left:0;margin-right:0}

@@ -72,7 +72,7 @@
       data._template='table'; data._captcha='false';
       fetch(act.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
         .then(function(r){ return r.json().catch(function(){return {};}).then(function(j){ if(r.ok && (j.success===true||j.success==='true')) done(); else throw 0; }); })
-        .catch(function(){ msg.textContent='Správu sa nepodarilo odoslať. Skúste e-mail alebo telefón.'; msg.className='formmsg err'; })
+        .catch(function(){ msg.textContent='Správu sa nám teraz nepodarilo doručiť. Napíšte nám, prosím, priamo na info@valoraplanning.sk alebo zavolajte na '+['0908',' 714',' 517'].join('')+'.'; msg.className='formmsg err'; })
         .finally(function(){ btn.disabled=false; btn.textContent='Odoslať →'; });
     });
   }
