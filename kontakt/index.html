@@ -60,7 +60,7 @@
 <section class="page-hd">
   <nav class="crumbs"><a href="/">Domov</a> / <span>Kontakt</span></nav>
   <h1>Povedzte nám o Vašom projekte</h1>
-  <p class="lead">Napíšte, čo chystáte a kde. Stačí adresa alebo číslo parcely a pár viet. Ozveme sa do 48 hodín s ďalším postupom.</p>
+  <p class="lead">Odpovedzte na pár otázok o tom, čo chystáte a kde. Ozveme sa do 48 hodín s ďalším postupom.</p>
 </section>
 <section class="contact">
   <div class="cside">
@@ -76,33 +76,11 @@
         src="https://www.google.com/maps?q=Mlynsk%C3%A9%20Nivy%2054%2C%20821%2005%20Bratislava&output=embed"></iframe>
     </div>
   </div>
-  <form class="cform" id="vvForm" method="post" action="https://script.google.com/macros/s/AKfycbw6sV0rQv4H4JXTZQ1JvWbYwHP0T7v4a8letOvGuI_XlQsn051u0S6styNosoDFiQaE/exec" novalidate>
-    <h2>Nezáväzná konzultácia</h2>
-    <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-    <label>Meno a priezvisko *<input name="meno" required></label>
-    <div class="frow"><label>Firma<input name="firma"></label><label>Telefón<input name="tel" type="tel"></label></div>
-    <div class="frow"><label>E-mail *<input name="email" type="email" required></label><label>Lokalita stavby<input name="lokalita" placeholder="Napr. Bratislava-Ružinov, Senec"></label></div>
-    <label>Predmet záujmu
-      <select name="predmet">
-        <option data-k="analyza-pozemku">Analýza pozemku</option>
-        <option data-k="povolovaci-proces firmy">Povolenie alebo ohlásenie stavby</option>
-        <option data-k="kolaudacia developeri">Kolaudácia</option>
-        <option data-k="projektova-dokumentacia">Projektová dokumentácia</option>
-        <option data-k="reklamne-stavby">Reklamná stavba</option>
-        <option data-k="nabijacie-stanice">Nabíjacie stanice pre firmu</option>
-        <option data-k="wallbox">Wallbox k rodinnému domu</option>
-        <option data-k="architekti">Spolupráca pre architektov a projektantov</option>
-        <option data-k="obce">Ponuka pre obec</option>
-        <option data-k="rekonstrukcia-na-kluc">Prerábka bytu alebo domu</option>
-        <option>Iné</option>
-      </select></label>
-    <label>Správa *<textarea name="sprava" rows="5" required></textarea></label>
-    <p class="formnote">* Povinné polia. Údaje použijeme len na odpoveď na Váš dopyt.</p>
-    <noscript><p class="formnote">Formulár vyžaduje zapnutý JavaScript. Ak ho máte vypnutý, napíšte nám prosím priamo na info@valoraplanning.sk.</p></noscript>
-    
-    <button type="submit" class="btn">Odoslať →</button>
-    <p class="formmsg" id="vvFormMsg" role="status" aria-live="polite"></p>
-  </form>
+  <link rel="stylesheet" href="/assets/vq.css?v=38">
+  <div class="vq" id="vq" data-url="https://script.google.com/macros/s/AKfycbw6sV0rQv4H4JXTZQ1JvWbYwHP0T7v4a8letOvGuI_XlQsn051u0S6styNosoDFiQaE/exec" aria-live="polite">
+    <noscript><p>Napíšte nám prosím na <a href="mailto:info@valoraplanning.sk">info@valoraplanning.sk</a>.</p></noscript>
+  </div>
+  <script src="/assets/vq.js?v=38" defer></script>
 </section>
 </main>
 <footer class="foot foot5">

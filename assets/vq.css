@@ -1,0 +1,58 @@
+/* ---------- dotazník namiesto kontaktného formulára ---------- */
+.vq{background:var(--paper);border:1px solid var(--line);border-radius:2px;padding:28px;color:var(--ink);min-width:0}
+.vq-top{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.vq-cnt{flex:none;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.vq-track{flex:1;height:2px;background:var(--line-2)}
+.vq-track b{display:block;height:100%;width:0;background:var(--accent);transition:width .45s cubic-bezier(.3,.9,.25,1)}
+.vq-step{animation:vqin .32s cubic-bezier(.2,.8,.3,1)}
+.vq-step.bk{animation-name:vqinb}
+@keyframes vqin{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+@keyframes vqinb{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
+.vq h2{font-size:clamp(23px,2.5vw,29px);line-height:1.12;letter-spacing:-.025em;font-weight:600;margin:0 0 18px}
+.vq h2:focus{outline:none}
+.vq-ctx{font-size:14px;color:var(--mute);margin:-4px 0 10px}
+.vq-ctx b{color:var(--ink);font-weight:600}
+.vq-ctx button{background:none;border:0;padding:0;margin-left:8px;font:inherit;color:var(--gold);text-decoration:underline;cursor:pointer}
+.vq-opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.vq-o{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;min-height:62px;text-align:left;
+  background:var(--bg);border:1px solid var(--line);border-radius:2px;padding:13px 15px;cursor:pointer;
+  font-family:inherit;font-size:15px;font-weight:600;color:var(--ink);line-height:1.3;transition:border-color .2s,box-shadow .2s,background .2s}
+.vq-o span{font-size:12.5px;font-weight:400;color:var(--mute)}
+.vq-o:hover{border-color:var(--line-2);background:#EFEBE2}
+.vq-o.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink);background:var(--paper)}
+.vq-back{flex:none;background:none;border:0;padding:8px 0 8px 8px;margin:-8px 0;font-family:inherit;font-size:14px;color:var(--mute);cursor:pointer}
+.vq-back:hover{color:var(--ink)}
+.vq-row{display:flex;gap:10px;align-items:stretch}
+.vq-row input{flex:1}
+.vq-row .vq-btn{flex:none;align-self:auto}
+@media(min-width:861px){.contact:has(#vq){grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr)}}
+.vq label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--mute);font-weight:500;min-width:0}
+.vq input,.vq textarea{font-family:inherit;font-size:16px;font-weight:500;color:var(--ink);background:var(--bg);
+  border:1px solid rgba(27,24,32,.2);border-radius:10px;padding:11px 13px;width:100%;min-width:0}
+.vq input:focus,.vq textarea:focus{outline:2px solid var(--accent);border-color:transparent}
+.vq input.bad,.vq textarea.bad{border-color:#a32d2d}
+.vq textarea{resize:vertical}
+.vq-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.vq-form{display:flex;flex-direction:column;gap:14px}
+.vq-btn{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--paper);border:1px solid var(--ink);
+  border-radius:3px;padding:13px 22px;font-family:inherit;font-size:15px;font-weight:500;cursor:pointer;transition:background .2s,border-color .2s}
+.vq-btn:hover{background:var(--accent);border-color:var(--accent)}
+.vq-btn[disabled]{opacity:.6;cursor:default}
+.vq-sum{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 18px}
+.vq-sum button{background:var(--bg);border:1px solid var(--line);border-radius:2px;padding:6px 10px;font-family:inherit;font-size:13px;
+  color:var(--ink);cursor:pointer;transition:border-color .2s;text-align:left}
+.vq-sum button:hover{border-color:var(--ink)}
+.vq .formnote{font-size:12.5px;color:var(--mute)}
+.vq-err{font-size:14px;color:#a32d2d}
+.vq-err:empty{display:none}
+.vq-done h2{margin-bottom:8px}
+.vq-done p{color:var(--mute);font-size:16px}
+@media(max-width:560px){
+  .vq{padding:22px 18px}
+  .vq-opts{grid-template-columns:1fr}
+  .vq-o{min-height:0}
+  .vq-grid{grid-template-columns:1fr}
+  .vq-row{flex-direction:column}
+  .vq-row .vq-btn{align-self:flex-start}
+}
+@media(max-width:860px){.contact .vq{order:-1}}
